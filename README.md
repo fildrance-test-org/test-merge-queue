@@ -3,4 +3,5 @@
 This repo is used to test merge queue behavior with changelog updates.
 
 ## Log
-PR #1 test change
+PR #2 test change
+PR A - README change
