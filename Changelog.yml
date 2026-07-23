@@ -1,0 +1,8 @@
+Entries:
+- author: "TestBot"
+  time: '2026-07-23T11:38:54.6896647+00:00'
+  url: "https://github.com/Fildrance-test-org/test-merge-queue/commit/3bd3f6626db9bdd4bbb506ab503a6eb527e2fb16"
+  changes:
+  - type: Add
+    message: "Test changelog from gh-readonly-queue/master/pr-6-55cb12b3215f44630627e639ef18a687aabb28e8 (id=79943)"
+  id: 79943
