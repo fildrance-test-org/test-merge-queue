@@ -1,0 +1,50 @@
+name: Test Changelog on Merge Queue
+
+on:
+  push:
+    branches:
+      - 'gh-readonly-queue/**'
+
+jobs:
+  add-changelog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Compute changelog entry
+        shell: pwsh
+        run: |
+          $ref = "${{ github.ref }}"
+          $sha = "${{ github.sha }}"
+          $branchName = $ref -replace 'refs/heads/', ''
+          $entryId = Get-Random -Minimum 10000 -Maximum 99999
+          
+          $content = @"
+          Entries:
+          - author: "TestBot"
+            time: '$(Get-Date -Format "o")'
+            url: "https://github.com/Fildrance/test-merge-queue/commit/$sha"
+            changes:
+            - type: Add
+              message: "Test changelog from $branchName (id=$entryId)"
+            id: $entryId
+          "@
+          
+          Set-Content -Path "Changelog.yml" -Value $content
+          Write-Host "Created Changelog.yml"
+          Write-Host $content
+          
+          "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') | Branch: $branchName | SHA: $sha | EntryId: $entryId" | Add-Content -Path "merge-queue-log.txt"
+
+      - name: Commit changelog update
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          file_pattern: 'Changelog.yml merge-queue-log.txt'
+          commit_author: 'TestBot <test@test.com>'
+          commit_user_name: 'TestBot'
+          commit_message: 'Automated changelog update [skip ci]'

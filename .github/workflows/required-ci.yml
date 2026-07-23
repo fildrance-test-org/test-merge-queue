@@ -1,0 +1,13 @@
+name: Required CI Checks
+
+on:
+  merge_group:
+    types: [checks_requested]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Simulate build
+        run: echo "Build passed!"
