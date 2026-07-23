@@ -16,6 +16,10 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Wait a bit to ensure merge queue doesn't merge before us
+        shell: pwsh
+        run: Start-Sleep -Seconds 30
+
       - name: Compute changelog entry
         shell: pwsh
         run: |
@@ -28,7 +32,7 @@ jobs:
           Entries:
           - author: "TestBot"
             time: '$(Get-Date -Format "o")'
-            url: "https://github.com/Fildrance/test-merge-queue/commit/$sha"
+            url: "https://github.com/Fildrance-test-org/test-merge-queue/commit/$sha"
             changes:
             - type: Add
               message: "Test changelog from $branchName (id=$entryId)"
